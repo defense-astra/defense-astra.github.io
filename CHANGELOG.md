@@ -568,3 +568,8 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 ## TIGON 착좌 갤러리 구현 검증 · 2026-11-10
 - 상태: verifying. 기존 제작5종을 Library에서 확인하고 원본 종횡비 유지 WebP로 재수록. 별도 /tigon-seating 탭·큰 이미지 선택·크게 보기 추가.
 - 원본5개 육안확인, Vitest33개/TypeScript/공개 빌드 통과. Chrome 미리보기 6/6 이미지로딩 및 1→3번 선택·링크 변경 확인. 치수 가정/AI합성 구분 표시. 공개 반영은 후속 배포 기록 참조.
+
+
+## 2026-11-16 FIELDNOTE 장비 링크
+
+사용자가 요청한 전시회 앱→세계 장비 시야각 연결의 필요 변경. 상태 planned → executing → verifying. 유효한 vehicle URL 파라미터로 차량을 선택하고 초기 로드의 저장 선택 덮어쓰기를 방지했다. 독립 정적 JS 문법검사와 기존 계산/PDF 포함 22개 검사를 통과했다. 계획 docs/FIELDNOTE_LINK_PLAN.md, 증거 docs/FIELDNOTE_LINK_EVIDENCE.md. 공개 배포와 브라우저 검증은 주 작업에서 이어서 수행한다.

@@ -1564,3 +1564,8 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 - https://defense-astra.github.io/versions/v7/tigon-seating 공개에서 메뉴활성/5종목록/6개 이미지로딩/3번선택·확대링크 전환 확인. 기존 테스트33개, 공개빌드, 변경React 린트 통과.
 - 공개 변경은 versions/v7 내38개 파일. 기존 시야각 앱과 V6/V5·발표자료 유지. 화면 증거 docs/evidence/tigon-seating-live-20261110.webp.
 - 5개 합성안은 가정치 시각화이며 실측이나 인체공학 적합성 검증 자료가 아님. 별도 신규 이미지 생성 없음.
+
+
+## 2026-11-16 FIELDNOTE 장비 링크
+
+사용자가 요청한 전시회 앱→세계 장비 시야각 연결의 필요 변경. 상태 planned → executing → verifying. 유효한 vehicle URL 파라미터로 차량을 선택하고 초기 로드의 저장 선택 덮어쓰기를 방지했다. 독립 정적 JS 문법검사와 기존 계산/PDF 포함 22개 검사를 통과했다. 계획 docs/FIELDNOTE_LINK_PLAN.md, 증거 docs/FIELDNOTE_LINK_EVIDENCE.md. 공개 배포와 브라우저 검증은 주 작업에서 이어서 수행한다.
