@@ -1579,3 +1579,5 @@ Blender 재생성 후 원본 15개를 다시 열고 기본 상부 외형 표시�
 ## 2026-12-03 V8 모델·제원 검토 연결
 
 로컬 공개 빌드 성공. Vitest 33개, 스튜디오 Node 검사 23개, 데이터 검증, 웹앱 src/scripts 린트 통과. 실제 Chromium으로 15종 왕복, 공개 치수 후보·근거 링크, 저장된 비교 슬롯 보호, 390px 화면에서 차종 재선택·새로고침·크게 열기와 복귀 링크를 확인했다. 추가 사진 11장의 원문·저작자·라이선스는 public/sightline-app/PHOTO_CREDITS.md에 기록했다.
+
+공개 검증에서 ‘node scripts/verify-model-review.mjs https://defense-astra.github.io/versions/v8/’로 15/15 왕복, 참고 사진 로드, 14종의 공개 치수 선택과 Challenger 3의 수동 축척 안내, 모바일 차종 유지, 페이지 오류 0건을 확인했다. Pages 빌드 fc9dd5a가 built였고 V7과 V8 모두 HTTP 200으로 응답했다. 차종별 결과는 qa/v8-model-review.json에 있다. 직접 작성한 파일의 git diff --check는 통과했다. 빌드가 생성한 JS 두 파일에는 번들 내부 공백 경고가 있다.

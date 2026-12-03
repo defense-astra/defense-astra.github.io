@@ -1,0 +1,85 @@
+{
+  "url": "https://defense-astra.github.io/versions/v8/",
+  "checked": [
+    {
+      "model": "stryker",
+      "studio": "stryker",
+      "referenceChoices": 3
+    },
+    {
+      "model": "boxer",
+      "studio": "boxer",
+      "referenceChoices": 4
+    },
+    {
+      "model": "patria-amv",
+      "studio": "amv",
+      "referenceChoices": 5
+    },
+    {
+      "model": "vbci",
+      "studio": "vbci",
+      "referenceChoices": 2
+    },
+    {
+      "model": "m1a2-abrams",
+      "studio": "m1a2-abrams",
+      "referenceChoices": 3
+    },
+    {
+      "model": "leopard-2a7",
+      "studio": "leopard-2a7",
+      "referenceChoices": 1
+    },
+    {
+      "model": "challenger-3",
+      "studio": "challenger-3",
+      "referenceChoices": 0
+    },
+    {
+      "model": "leclerc-xlr",
+      "studio": "leclerc-xlr",
+      "referenceChoices": 2
+    },
+    {
+      "model": "m2a2-bradley",
+      "studio": "m2a2-bradley",
+      "referenceChoices": 3
+    },
+    {
+      "model": "cv90",
+      "studio": "cv90",
+      "referenceChoices": 2
+    },
+    {
+      "model": "puma-ifv",
+      "studio": "puma-ifv",
+      "referenceChoices": 3
+    },
+    {
+      "model": "t90m",
+      "studio": "t90m",
+      "referenceChoices": 3
+    },
+    {
+      "model": "gepard",
+      "studio": "gepard",
+      "referenceChoices": 3
+    },
+    {
+      "model": "caesar-8x8",
+      "studio": "caesar-8x8",
+      "referenceChoices": 3
+    },
+    {
+      "model": "m113",
+      "studio": "m113",
+      "referenceChoices": 3
+    }
+  ],
+  "studioRecords": 21,
+  "mobileReturnLinkWidth": 99.03125,
+  "errors": [],
+  "pagesCommit": "fc9dd5af17787a93f0b48667df1bfa1519177ab9",
+  "v7HttpStatus": 200
+}

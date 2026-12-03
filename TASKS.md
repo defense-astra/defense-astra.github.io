@@ -969,3 +969,5 @@ V8 외형 개정 · new_task → planned → 사용자 승인 → executing → 
 ## 2026-12-03 V8 모델·제원 검토 연결
 
 new_task → planned → 사용자 승인 → executing → verifying. 장비 15종을 21개 검토 레코드에 연결하고, 공개 V8에서 양방향 이동과 모바일·저장 호환을 확인한다.
+
+verifying → completed. Pages 빌드 fc9dd5a 배포 완료. 공개 주소에서 15종 왕복과 모바일 차량 전환·새로고침, 저장 기록 보존을 확인했다.
