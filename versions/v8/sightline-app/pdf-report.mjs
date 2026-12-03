@@ -115,7 +115,7 @@ export async function buildMeasurementReport({ vehicles, createdAt = new Date() 
   async function finishPage() {
     if (!canvas) return;
     rule(PAGE_HEIGHT - 31);
-    text('8×8 VEHICLE LAB | 사진 기반 사용자 측정 - 공인 제원이 아닙니다.', MARGIN, PAGE_HEIGHT - 16, 8, MUTED);
+    text('VEHICLE LAB | 사진 기반 사용자 측정 - 공인 제원이 아닙니다.', MARGIN, PAGE_HEIGHT - 16, 8, MUTED);
     ctx.textAlign = 'right'; text(String(pageNumber), PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 16, 8, MUTED); ctx.textAlign = 'left';
     pages.push({ jpeg: await jpegBytes(canvas), width: canvas.width, height: canvas.height });
     // Release the large bitmap as soon as it is encoded; long reports remain bounded.
@@ -133,7 +133,7 @@ export async function buildMeasurementReport({ vehicles, createdAt = new Date() 
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
     ctx.textBaseline = 'alphabetic'; pageNumber++;
     ctx.fillStyle = GREEN; ctx.fillRect(MARGIN, 23, 25, 3);
-    text('8×8 VEHICLE LAB / MEASUREMENT REPORT', MARGIN + 34, 28, 8.5, GREEN, 700);
+    text('VEHICLE LAB / MEASUREMENT REPORT', MARGIN + 34, 28, 8.5, GREEN, 700);
     ctx.textAlign = 'right'; text(dateText, PAGE_WIDTH - MARGIN, 28, 8, MUTED); ctx.textAlign = 'left';
     text(continuation ? `${currentVehicle.name} · 검토 기록 계속` : `${currentVehicle.name} · 측정 검토`, MARGIN, 58, 21, INK, 700);
     y = 79;
