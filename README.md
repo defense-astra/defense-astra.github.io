@@ -7,6 +7,8 @@
 | 세계 장비 검색 웹앱 **V8** (Defense Astra) | [장비 검색 웹앱 V8 실행](https://defense-astra.github.io/versions/v8/) | [Blender 원본 15종](blender/exteriors/) · [웹앱 소스](src/) |
 | R&D·AI **발표자료 V6** (38장, AI Curiosity) | [발표자료 V6 실행](https://defense-astra.github.io/presentations/ai-curiosity/versions/v6/) | [발표자료 V6 원본](https://github.com/defense-astra/defense-astra.github.io/tree/main/presentations/ai-curiosity/versions/v6) |
 
+**8×8 차량 전시장 · AXLE STUDIO** — [발표용 전시장 입장](https://defense-astra.github.io/axle-studio-showroom/) · [전시장 저장소](https://github.com/defense-astra/axle-studio-showroom)
+
 - 저장소의 `main` 브랜치: 개발 원본. `gh-pages` 브랜치: 공개 페이지 파일.
 - 발표자료의 원본은 `presentations/ai-curiosity/` 아래에 있으며 **장비 검색 웹앱의 `versions/v6/`와 다릅니다**.
 - 현재 위 두 프로젝트는 각각 독립된 Repository가 아닙니다. 향후 분리하더라도 기존 GitHub Pages 주소의 호환성을 유지하도록 안내 링크를 남깁니다.
