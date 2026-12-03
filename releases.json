@@ -1,8 +1,15 @@
 {
-  "current": "v7",
+  "current": "v8",
   "baseline": "v7",
   "retention": 3,
   "versions": [
+    {
+      "id": "v8",
+      "title": "Blender 차량 외형 개정",
+      "status": "공개",
+      "date": "2026-12-03",
+      "summary": "장비 15종의 차체·주행장치·외부 부속과 선택 가능한 파생형 외형을 Blender 모델로 제공합니다."
+    },
     {
       "id": "v7",
       "title": "피탄·손상 근거 분석 · 차종 옵션표 · 변경 캡처 · 내부사진",
@@ -16,13 +23,6 @@
       "status": "보관",
       "date": "2026-10-16",
       "summary": "10월 공식 발표 4건과 월별 조회, 개선 의견 작성·클립보드 복사, PC 지도와 목록의 높이 개선"
-    },
-    {
-      "id": "v5",
-      "title": "API 키 없는 지도 복구",
-      "status": "보관",
-      "date": "2026-09-30",
-      "summary": "OpenStreetMap 표준 배경 지도 적용, 기존 지역 라벨·전장 사례 마커 유지"
     }
   ],
   "aliases": {
