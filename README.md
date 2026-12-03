@@ -1,10 +1,10 @@
-# 프로젝트 바로가기 — V6 두 종류 구분
+# 프로젝트 바로가기
 
 현재는 **서로 다른 두 프로젝트가 이 저장소 한 곳에 함께 보관**되어 있습니다. 버전 번호가 같아도 서로 다른 프로젝트입니다.
 
 | 프로젝트 | 공개 실행 링크 | GitHub 소스 위치 |
 | --- | --- | --- |
-| 세계 장비 검색 웹앱 **V6** (Defense Astra) | [장비 검색 웹앱 V6 실행](https://defense-astra.github.io/versions/v6/) | [웹앱 소스: src/](https://github.com/defense-astra/defense-astra.github.io/tree/main/src) |
+| 세계 장비 검색 웹앱 **V8** (Defense Astra) | [장비 검색 웹앱 V8 실행](https://defense-astra.github.io/versions/v8/) | [Blender 원본 15종](blender/exteriors/) · [웹앱 소스](src/) |
 | R&D·AI **발표자료 V6** (38장, AI Curiosity) | [발표자료 V6 실행](https://defense-astra.github.io/presentations/ai-curiosity/versions/v6/) | [발표자료 V6 원본](https://github.com/defense-astra/defense-astra.github.io/tree/main/presentations/ai-curiosity/versions/v6) |
 
 - 저장소의 `main` 브랜치: 개발 원본. `gh-pages` 브랜치: 공개 페이지 파일.

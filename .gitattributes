@@ -1,0 +1,4 @@
+version-archive/v7/** -text
+version-archive/v6/** text=auto eol=lf
+*.blend binary
+*.glb binary

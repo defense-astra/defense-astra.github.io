@@ -959,3 +959,7 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 ## 2026-11-16 FIELDNOTE 장비 링크
 
 사용자가 요청한 전시회 앱→세계 장비 시야각 연결의 필요 변경. 상태 planned → executing → verifying. 유효한 vehicle URL 파라미터로 차량을 선택하고 초기 로드의 저장 선택 덮어쓰기를 방지했다. 독립 정적 JS 문법검사와 기존 계산/PDF 포함 22개 검사를 통과했다. 계획 docs/FIELDNOTE_LINK_PLAN.md, 증거 docs/FIELDNOTE_LINK_EVIDENCE.md. 공개 배포와 브라우저 검증은 주 작업에서 이어서 수행한다.
+
+## 2026-12-03 장비 검색 V8
+
+V8 외형 개정 · new_task → planned → 사용자 승인 → executing → verifying. 대상은 기본 15종과 선택 가능한 파생형 27개다. Blender 원본과 GLB, 차종별 뷰어 연결, 버전 보관과 Pages 공개를 검증한다.

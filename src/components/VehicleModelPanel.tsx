@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
-import { buildVehicleModel, disposeVehicle } from "../vehicle3d/geometry";
+import { useExterior } from "../vehicle3d/useExterior";
 import { assemblies, unavailableVariants, type AssemblyKey } from "../vehicle3d/profiles";
 import referenceData from "../vehicle3d/photo-references.json";
 import type { ModelReference } from "../vehicle3d/references";
@@ -12,7 +12,7 @@ import type { Equipment, EquipmentVariant } from "../types";
 
 type Runtime = {
   capture: () => string; root: THREE.Group; groups: Record<AssemblyKey, THREE.Group>; camera: THREE.PerspectiveCamera;
-  controls: OrbitControls; center: THREE.Vector3; radius: number; highlight: THREE.BoxHelper;
+  controls: OrbitControls; frame: (direction: THREE.Vector3) => void; highlight: THREE.BoxHelper;
 };
 type Props = { equipment: Equipment; variants: EquipmentVariant[] };
 const referenceIndex = new Map((referenceData as ModelReference[]).map(item => [item.equipmentId, item]));
@@ -31,10 +31,11 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
   const [failedPhoto, setFailedPhoto] = useState("");
   const reference = referenceIndex.get(equipment.id);
   const currentVariant = variants.find(item => item.id === variant);
+  const exterior = useExterior(equipment.id, variant, equipment.name, reference);
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount) return;
+    if (!mount || !exterior) return;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
@@ -60,40 +61,55 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.07;
     mount.appendChild(renderer.domElement);
-    const { root, groups } = buildVehicleModel(equipment.id, variant);
-    root.userData.sources = reference?.sources.map(s => s.url) ?? [];
-    root.userData.referenceVariant = reference?.exactVariant ?? equipment.name;
+    const { root, groups } = exterior;
     scene.add(root);
     const bounds = new THREE.Box3().setFromObject(root);
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
     const radius = Math.max(size.x, size.y, size.z);
     controls.target.copy(center);
-    camera.position.copy(center).add(new THREE.Vector3(1.25, .78, 1.25).multiplyScalar(radius));
     controls.minDistance = radius * .42;
     controls.maxDistance = radius * 3.6;
-    controls.update();
-    const hemi = new THREE.HemisphereLight("#d8e9f2", "#606057", 2.6); scene.add(hemi);
-    const key = new THREE.DirectionalLight("#fff3df", 3.7);
+    const frame = (direction: THREE.Vector3) => {
+      const outward = direction.clone().normalize();
+      const right = new THREE.Vector3().crossVectors(camera.up, outward).normalize();
+      const up = new THREE.Vector3().crossVectors(outward, right);
+      const half = size.clone().multiplyScalar(.5);
+      const tangent = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      let distance = controls.minDistance;
+      for (const x of [-half.x, half.x]) for (const y of [-half.y, half.y]) for (const z of [-half.z, half.z]) {
+        const corner = new THREE.Vector3(x, y, z);
+        const margin = Math.max(Math.abs(corner.dot(right)) * 1.14 / camera.aspect, Math.abs(corner.dot(up)) * 1.22);
+        distance = Math.max(distance, corner.dot(outward) + margin / tangent);
+      }
+      controls.target.copy(center);
+      camera.position.copy(center).addScaledVector(outward, distance);
+      controls.update();
+    };
+    const hemi = new THREE.HemisphereLight("#d8e9f2", "#626361", 1.85); scene.add(hemi);
+    const key = new THREE.DirectionalLight("#fff3df", 2.95);
     key.position.set(6, 12, 9); key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.left = key.shadow.camera.bottom = -12;
     key.shadow.camera.right = key.shadow.camera.top = 12;
     key.shadow.normalBias = .035; scene.add(key);
     const fill = new THREE.DirectionalLight("#89adca", 1.8); fill.position.set(-8, 5, -6); scene.add(fill);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(radius * 1.6, 64), new THREE.MeshStandardMaterial({ color: "#203342", roughness: 1 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(radius * 2.4, 96), new THREE.MeshStandardMaterial({ color: "#23323b", roughness: 1 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = .055; floor.receiveShadow = true; scene.add(floor);
-    const grid = new THREE.GridHelper(radius * 2.9, 24, "#557288", "#2c4355");
+    const grid = new THREE.GridHelper(radius * 3.2, 24, "#394953", "#2b3942");
     grid.position.y = .06; scene.add(grid);
     const highlight = new THREE.BoxHelper(root, "#e0c774"); highlight.visible = false; scene.add(highlight);
-    runtimeRef.current = { root, groups, camera, controls, center, radius, highlight, capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL("image/png"); } };
+    runtimeRef.current = { root, groups, camera, controls, frame, highlight, capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL("image/png"); } };
     const resize = () => {
       const width = Math.max(mount.clientWidth, 1), height = Math.max(mount.clientHeight, 1);
+      const oldAspect = camera.aspect;
       camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false);
+      if (oldAspect !== camera.aspect && camera.position.lengthSq()) frame(camera.position.clone().sub(controls.target));
     };
     resize();
+    frame(new THREE.Vector3(.95, .62, 1.45));
     const observer = new ResizeObserver(resize); observer.observe(mount);
     let onScreen = true;
     const intersection = new IntersectionObserver(entries => { onScreen = entries[0]?.isIntersecting ?? true; });
@@ -124,18 +140,18 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
       cancelAnimationFrame(animation); observer.disconnect(); intersection.disconnect();
       renderer.domElement.removeEventListener("pointerdown", down);
       renderer.domElement.removeEventListener("pointerup", up);
-      controls.dispose(); disposeVehicle(root);
+      controls.dispose();
       floor.geometry.dispose(); floor.material.dispose();
       grid.geometry.dispose(); (grid.material as THREE.Material).dispose();
       highlight.geometry.dispose(); (highlight.material as THREE.Material).dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); runtimeRef.current = null;
     };
-  }, [equipment.id, equipment.name, variant, reference]);
+  }, [equipment.name, exterior]);
 
   useEffect(() => {
     const runtime = runtimeRef.current;
     if (runtime) runtime.controls.autoRotate = rotating;
-  }, [rotating, variant]);
+  }, [rotating, exterior]);
 
   useEffect(() => {
     const runtime = runtimeRef.current;
@@ -143,14 +159,12 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
     for (const { key } of assemblies) runtime.groups[key].visible = visible[key];
     runtime.highlight.visible = Boolean(selectedPart && visible[selectedPart]);
     if (selectedPart && visible[selectedPart]) runtime.highlight.setFromObject(runtime.groups[selectedPart]);
-  }, [visible, selectedPart, variant]);
+  }, [visible, selectedPart, exterior]);
 
   function view(direction: "perspective" | "front" | "side" | "rear" | "top") {
     const runtime = runtimeRef.current; if (!runtime) return;
-    const directions = { perspective: [1.25, .78, 1.25], front: [1.9, .25, 0], side: [0, .25, 1.9], rear: [-1.9, .25, 0], top: [.001, 2.15, 0] };
-    runtime.controls.target.copy(runtime.center);
-    runtime.camera.position.copy(runtime.center).add(new THREE.Vector3(...directions[direction] as [number, number, number]).multiplyScalar(runtime.radius));
-    runtime.controls.update();
+    const directions = { perspective: [.95, .62, 1.45], front: [1.9, .25, 0], side: [0, .25, 1.9], rear: [-1.9, .25, 0], top: [.001, 2.15, 0] };
+    runtime.frame(new THREE.Vector3(...directions[direction] as [number, number, number]));
   }
   function zoom(factor: number) {
     const runtime = runtimeRef.current; if (!runtime) return;
@@ -198,9 +212,11 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
       </div>
       <div className="vehicle-model-layout">
         <div className="model-main">
-          <div className="model-stage" ref={mountRef} onKeyDown={e => { if (e.key === "Escape") closeInfo(); }}>
+          <div className="model-stage" ref={mountRef} data-model-source={exterior?.source} data-configuration={exterior?.root.userData.variant} aria-busy={!exterior} onKeyDown={e => { if (e.key === "Escape") closeInfo(); }}>
             <span className="model-stage-label">{equipment.name} · {currentVariant?.nameKo ?? "기본 외형"}</span>
             {error ? <p className="model-error" role="status">{error}</p> : null}
+            {!exterior && <p className="model-error" role="status">차량 외형을 불러오는 중…</p>}
+            {exterior?.source === "fallback" && <p className="model-error" role="status">Blender 모델을 불러올 수 없어 기본 참고 외형을 표시합니다.</p>}
             {selectedAssembly && visible[selectedAssembly.key] ? (
               <aside className="model-part-popover" aria-label="선택 장비 정보" aria-live="polite">
                 <div className="model-popover-heading"><span>{selectedAssembly.label}</span><button type="button" onClick={closeInfo} aria-label="장비 정보 닫기">×</button></div>
@@ -254,7 +270,7 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
             </div>)}
           </div>
           <p className="model-selection" role="status">{selectedAssembly ? selectedAssembly.description : "차체·주행장치·임무장비·외부 부속을 각각 확인할 수 있습니다."}</p>
-          <button type="button" className="model-download" onClick={saveModel} disabled={saving || Boolean(error)}>{saving ? "모델 저장 중…" : "3D 모델 저장 (.glb)"}</button>
+          <button type="button" className="model-download" onClick={saveModel} disabled={!exterior || saving || Boolean(error)}>{saving ? "모델 저장 중…" : "3D 모델 저장 (.glb)"}</button>
           <button type="button" className="model-download" onClick={saveBrief}>장비 요약 PDF 저장</button>
           {saveStatus ? <p className="model-help" role="status">{saveStatus}</p> : null}
         </aside>

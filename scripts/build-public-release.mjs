@@ -5,7 +5,10 @@ import { spawnSync } from "node:child_process";
 import { writeVersionAliases } from "./version-aliases.mjs";
 
 const release = JSON.parse(readFileSync("releases.json", "utf8"));
-if (release.current !== release.baseline || !/^v\d+$/.test(release.current)) throw new Error("Approve the current release before publishing");
+const approvedRelease = process.argv.includes(`--approved-version=${release.current}`);
+if (!/^v\d+$/.test(release.current) || (release.current !== release.baseline && !approvedRelease)) {
+  throw new Error("Approve the current release before publishing");
+}
 if (release.versions.length > release.retention) throw new Error("Too many retained versions");
 const root = process.env.SITE_PUBLIC_BASE ?? "/";
 const base = `${root}versions/${release.current}/`;

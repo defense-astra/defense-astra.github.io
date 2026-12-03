@@ -795,7 +795,7 @@ export function App() {
 
       <header className="topbar">
         <div>
-          <p className="eyebrow">DEFENSE ASTRA · V7</p>
+          <p className="eyebrow">DEFENSE ASTRA · V8</p>
           <h1>전 세계 지상 장비 검색</h1>
           <p className="hero-subtitle">장비를 검색하고 외형·임무 구성·공개 자료의 변화까지 확인합니다.</p>
         </div>
