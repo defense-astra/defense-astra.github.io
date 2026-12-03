@@ -1,4 +1,5 @@
 import { openEquipmentBrief } from "../export/equipmentBrief";
+import { routeHref } from "../routing";
 import { VariantComparison } from "./VariantComparison";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -19,6 +20,10 @@ const referenceIndex = new Map((referenceData as ModelReference[]).map(item => [
 
 export default function VehicleModelPanel({ equipment, variants }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.location.hash === "#vehicle-3d") sectionRef.current?.scrollIntoView();
+  }, [equipment.id]);
   const runtimeRef = useRef<Runtime | null>(null);
   const [variant, setVariant] = useState("base");
   const [rotating, setRotating] = useState(false);
@@ -205,10 +210,13 @@ export default function VehicleModelPanel({ equipment, variants }: Props) {
   const relatedObservations = selectedPart ? observations.filter(text => partWords[selectedPart].test(text)) : observations;
 
   return (
-    <section className="vehicle-model-section" id="vehicle-3d" aria-labelledby="vehicle-model-title">
+    <section ref={sectionRef} className="vehicle-model-section" id="vehicle-3d" aria-labelledby="vehicle-model-title">
       <div className="model-section-heading">
         <div><p className="eyebrow">Vehicle exterior</p><h2 id="vehicle-model-title">{equipment.name} 3D 외형</h2></div>
-        <span className="model-reconstruction-badge">사진 참고 · 비례 추정</span>
+        <div className="model-heading-actions">
+          <span className="model-reconstruction-badge">사진 참고 · 비례 추정</span>
+          <a className="sightline-open" href={routeHref("/sightline/?vehicle=" + encodeURIComponent(equipment.id))}>제원 검토</a>
+        </div>
       </div>
       <div className="vehicle-model-layout">
         <div className="model-main">

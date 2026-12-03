@@ -1,14 +1,16 @@
 /** Apply a validated incoming vehicle to this session without writing saved projects. */
 export function applyVehicleLink(state, vehicles, search) {
   const requestedId = new URLSearchParams(search).get('vehicle');
-  if (!requestedId || !vehicles.some(vehicle => vehicle.id === requestedId)) return false;
+  if (!requestedId) return false;
+  const target = vehicles.find(vehicle => vehicle.id === requestedId || vehicle.equipmentId === requestedId);
+  if (!target) return false;
 
   const previousPrimary = state.slots.a;
-  state.slots.a = requestedId;
-  if (state.slots.b === requestedId) {
-    state.slots.b = previousPrimary !== requestedId
+  state.slots.a = target.id;
+  if (state.slots.b === target.id) {
+    state.slots.b = previousPrimary !== target.id
       ? previousPrimary
-      : vehicles.find(vehicle => vehicle.id !== requestedId)?.id || requestedId;
+      : vehicles.find(vehicle => vehicle.id !== target.id)?.id || target.id;
   }
   state.active = 'a';
   state.dual = false;

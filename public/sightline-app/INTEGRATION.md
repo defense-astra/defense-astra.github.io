@@ -47,3 +47,9 @@
 - [Michelin Eurosatory 2014 공식 배포자료](https://mb.cision.com/Public/55/9610598/b34a4070519813d8.pdf), p.6: VBCI의 395/90 R560 및 독일·네덜란드 BOXER의 415/80 R685 규격. 사진 속 특정 형식의 적용 확정 자료와는 구분.
 - [Michelin XZL+ 제품 제원](https://business.michelinman.com/tires/michelin-xzl-plus): 395/85R20 제품 외경 1,176 mm, 하중 반경 536.5 mm. 규격 계산값 1,179.5 mm와 차이가 있으므로 계산 외경을 실제 제품 치수로 단정하지 않음. 해당 모델을 앱 차량의 장착 타이어로 자동 지정하지 않음.
 - [Michelin 용어집](https://www.michelinman.com/auto/assistance/glossary): 하중변형·비하중 반경의 구분. 하중 반경×2를 외경으로 대입하지 않음.
+
+## V8 장비별 제원 검토
+
+3D 모델의 ‘제원 검토’는 버전 경로 아래의 `sightline/?vehicle=<equipmentId>`를 연다. 스튜디오의 `vehicles.json`에서 `equipmentId`는 3D 모델에 연결하고, `id`는 측정 기록·기존 외부 링크에 사용한다. Patria AMV의 두 값은 각각 `patria-amv`, `amv`다. 모델이 있는 15종은 각 패널에서 ‘3D 외형 보기’로 복귀한다. 기존 스튜디오 전용 6종도 계속 사용할 수 있다.
+
+검증은 `node --test scripts/test-sightline-links.mjs scripts/test-sightline-measurement.mjs scripts/test-sightline-pdf.mjs`와 `node scripts/verify-model-review.mjs <배포 버전의 루트 URL>`로 실행한다.

@@ -2222,6 +2222,7 @@ a {
 }
 .model-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .model-section-heading h2 { font-size: 1.4rem; margin: 5px 0 0; }
+.model-heading-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .model-reconstruction-badge { background: #f6edda; color: #755923; padding: 8px 12px; border-radius: 6px; font-size: .875rem; white-space: nowrap; }
 .vehicle-model-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; }
 .model-main { min-width: 0; }

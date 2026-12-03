@@ -93,3 +93,19 @@
 - 사진 조건: near-side — 차체와 측면 4개 타이어 전체가 보이는 근정측면 실사진. 약간의 후방 사선 및 광각 원근이 남아 있습니다. 안테나 끝 일부는 프레임 밖입니다. 원본 워터마크를 유지했습니다. 웹 배포본은 구도·종횡비를 유지하며 필요 시 축소·압축했습니다.
 
 BOXER Vilkas 사진의 GFDL 1.2 전문: [GFDL-1.2.txt](dist/assets/licenses/GFDL-1.2.txt). 사진을 별도 배포할 때 해당 라이선스 전문과 저작자 표기를 함께 유지해야 합니다.
+
+## V8 추가 차종의 검토 사진
+
+원문에 기재된 저작자와 라이선스는 아래와 같다. 웹 배포본은 종횡비를 유지해 크기를 조정하고 JPEG로 압축했다.
+
+- **M1A2 Abrams** · [Cav. M1A2 SEPv3.jpg](https://commons.wikimedia.org/wiki/File:Cav._M1A2_SEPv3.jpg) · U.S. Army · [Public domain](https://commons.wikimedia.org/wiki/File:Cav._M1A2_SEPv3.jpg) · `assets/m1a2-abrams.jpg`
+- **Leopard 2A7** · [Leopard 2 A7V 313 Bad Frankenhausen 2024.JPG](https://commons.wikimedia.org/wiki/File:Leopard_2_A7V_313_Bad_Frankenhausen_2024.JPG) · Boevaya mashina · [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en) · `assets/leopard-2a7.jpg`
+- **Challenger 3** · [Challenger 3.jpg](https://commons.wikimedia.org/wiki/File:Challenger_3.jpg) · UK Ministry of Defence · Crown copyright · [OGL v1.0](https://NationalArchives.gov.uk/doc/open-government-licence/version/1/) · `assets/challenger-3.jpg`
+- **Leclerc XLR** · [Char Leclerc.jpg](https://commons.wikimedia.org/wiki/File:Char_Leclerc.jpg) · Royonx / Wikimedia Commons · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · `assets/leclerc-xlr.jpg`
+- **M2A2 Bradley ODS-SA** · [M2A2 ODS-SA Bradley Fighting Vehicle.JPG](https://commons.wikimedia.org/wiki/File:M2A2_ODS-SA_Bradley_Fighting_Vehicle.JPG) · Army Staff Sgt. Matthew Jones, Pennsylvania National Guard · [Public domain](https://commons.wikimedia.org/wiki/File:M2A2_ODS-SA_Bradley_Fighting_Vehicle.JPG) · `assets/m2a2-bradley.jpg`
+- **CV90** · [Stridsfordon 9040 Revinge 2019-4.jpg](https://commons.wikimedia.org/wiki/File:Stridsfordon_9040_Revinge_2019-4.jpg) · Jorchr · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · `assets/cv90.jpg`
+- **Puma IFV** · [Schützenpanzer Puma der Bundeswehr (49919110048).jpg](https://commons.wikimedia.org/wiki/File:Sch%C3%BCtzenpanzer_Puma_der_Bundeswehr_(49919110048).jpg) · Dirk Vorderstraße from Hamm, Deutschland · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · `assets/puma-ifv.jpg`
+- **T-90M Proryv** · [T-90M.jpg](https://commons.wikimedia.org/wiki/File:T-90M.jpg) · Ministry of Defence of the Russian Federation · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · `assets/t90m.jpg`
+- **Gepard 1A2** · [Flakpanzer-Gepard (Bundeswehr).jpg](https://commons.wikimedia.org/wiki/File:Flakpanzer-Gepard_(Bundeswehr).jpg) · High Contrast · [CC BY-SA 2.0 de](https://creativecommons.org/licenses/by-sa/2.0/de/deed.en) · `assets/gepard.jpg`
+- **CAESAR 8x8** · [Artillerisystemet Caesar 8X8 155 mm Haubits ved Danish Air Show.jpg](https://commons.wikimedia.org/wiki/File:Artillerisystemet_Caesar_8X8_155_mm_Haubits_ved_Danish_Air_Show.jpg) · Thomas Dahlstrøm Nielsen · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · `assets/caesar-8x8.jpg`
+- **M113 APC** · [Opposing forces return simulated fire from a return fire from a M113 armored personnel carrier (9043766).jpg](https://commons.wikimedia.org/wiki/File:Opposing_forces_return_simulated_fire_from_a_return_fire_from_a_M113_armored_personnel_carrier_(9043766).jpg) · U.S. Army 123MPAD by Spc. Deliah Cottle · [Public domain](https://commons.wikimedia.org/wiki/File:Opposing_forces_return_simulated_fire_from_a_return_fire_from_a_M113_armored_personnel_carrier_(9043766).jpg) · `assets/m113.jpg`
