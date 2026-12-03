@@ -1573,3 +1573,5 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 ## 2026-12-03 장비 검색 V8
 
 Blender 재생성 후 원본 15개를 다시 열고 기본 상부 외형 표시를 점검했다. 웹용 GLB는 15개, 합계 30,890,180바이트다. 공개 V7 파일 92개의 원본 바이트와 SHA-256을 보관했다. npm run test 33/33, validate:data, 프로덕션 빌드, src·scripts ESLint 통과. 저장소 전체 ESLint는 기존 별도 발표자료와 sightline-app에서 오류 853개가 발생했다. 해당 파일과 검사 규칙은 기존 상태다. Playwright 결과와 실제 화면은 qa의 V8 검증 기록을 참조한다.
+
+2026-12-03 KST · verifying → completed. GitHub Pages c8b1416에서 42/42 구성 렌더, 15/15 공개 GLB 해시, 모바일 회전·확대·부위 선택과 GLB 저장, 모델 요청 실패 시 대체 외형 표시를 검증했다. 기록은 qa/v8-public-verification.json과 qa/v8-public-exteriors.jpg에 있다.

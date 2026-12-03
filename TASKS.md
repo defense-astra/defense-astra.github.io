@@ -963,3 +963,5 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 ## 2026-12-03 장비 검색 V8
 
 V8 외형 개정 · new_task → planned → 사용자 승인 → executing → verifying. 대상은 기본 15종과 선택 가능한 파생형 27개다. Blender 원본과 GLB, 차종별 뷰어 연결, 버전 보관과 Pages 공개를 검증한다.
+
+2026-12-03 KST · verifying → completed. GitHub Pages c8b1416에서 42/42 구성 렌더, 15/15 공개 GLB 해시, 모바일 회전·확대·부위 선택과 GLB 저장, 모델 요청 실패 시 대체 외형 표시를 검증했다. 기록은 qa/v8-public-verification.json과 qa/v8-public-exteriors.jpg에 있다.

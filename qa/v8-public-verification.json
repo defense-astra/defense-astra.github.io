@@ -1,0 +1,297 @@
+{
+  "url": "https://defense-astra.github.io/versions/v8/",
+  "checks": [
+    {
+      "id": "stryker",
+      "choice": "base",
+      "screenshotBytes": 132074
+    },
+    {
+      "id": "stryker",
+      "choice": "stryker-icv",
+      "screenshotBytes": 132992
+    },
+    {
+      "id": "stryker",
+      "choice": "stryker-dragoon",
+      "screenshotBytes": 127774
+    },
+    {
+      "id": "stryker",
+      "choice": "stryker-mshorad",
+      "screenshotBytes": 127657
+    },
+    {
+      "id": "stryker",
+      "choice": "stryker-atgm",
+      "screenshotBytes": 132024
+    },
+    {
+      "id": "boxer",
+      "choice": "base",
+      "screenshotBytes": 125045
+    },
+    {
+      "id": "boxer",
+      "choice": "boxer-apc",
+      "screenshotBytes": 125479
+    },
+    {
+      "id": "boxer",
+      "choice": "boxer-rct30",
+      "screenshotBytes": 121885
+    },
+    {
+      "id": "boxer",
+      "choice": "boxer-skyranger",
+      "screenshotBytes": 121651
+    },
+    {
+      "id": "boxer",
+      "choice": "boxer-ambulance",
+      "screenshotBytes": 120440
+    },
+    {
+      "id": "patria-amv",
+      "choice": "base",
+      "screenshotBytes": 133044
+    },
+    {
+      "id": "patria-amv",
+      "choice": "patria-amv-apc",
+      "screenshotBytes": 133011
+    },
+    {
+      "id": "patria-amv",
+      "choice": "patria-amv-ifv",
+      "screenshotBytes": 127314
+    },
+    {
+      "id": "patria-amv",
+      "choice": "patria-nemo",
+      "screenshotBytes": 125538
+    },
+    {
+      "id": "vbci",
+      "choice": "base",
+      "screenshotBytes": 124584
+    },
+    {
+      "id": "vbci",
+      "choice": "vbci-vci",
+      "screenshotBytes": 125112
+    },
+    {
+      "id": "vbci",
+      "choice": "vbci-vpc",
+      "screenshotBytes": 124139
+    },
+    {
+      "id": "m1a2-abrams",
+      "choice": "base",
+      "screenshotBytes": 131338
+    },
+    {
+      "id": "m1a2-abrams",
+      "choice": "abrams-sepv3",
+      "screenshotBytes": 131790
+    },
+    {
+      "id": "leopard-2a7",
+      "choice": "base",
+      "screenshotBytes": 125175
+    },
+    {
+      "id": "leopard-2a7",
+      "choice": "leopard-2a7v",
+      "screenshotBytes": 125837
+    },
+    {
+      "id": "challenger-3",
+      "choice": "base",
+      "screenshotBytes": 125724
+    },
+    {
+      "id": "challenger-3",
+      "choice": "challenger-3-production",
+      "screenshotBytes": 126541
+    },
+    {
+      "id": "leclerc-xlr",
+      "choice": "base",
+      "screenshotBytes": 123495
+    },
+    {
+      "id": "leclerc-xlr",
+      "choice": "leclerc-xlr-scorpion",
+      "screenshotBytes": 125144
+    },
+    {
+      "id": "m2a2-bradley",
+      "choice": "base",
+      "screenshotBytes": 145826
+    },
+    {
+      "id": "m2a2-bradley",
+      "choice": "bradley-m2a2-ods",
+      "screenshotBytes": 145942
+    },
+    {
+      "id": "m2a2-bradley",
+      "choice": "bradley-cage",
+      "screenshotBytes": 165176
+    },
+    {
+      "id": "cv90",
+      "choice": "base",
+      "screenshotBytes": 141984
+    },
+    {
+      "id": "cv90",
+      "choice": "cv90-ifv",
+      "screenshotBytes": 143167
+    },
+    {
+      "id": "cv90",
+      "choice": "cv90-mortar",
+      "screenshotBytes": 138652
+    },
+    {
+      "id": "puma-ifv",
+      "choice": "base",
+      "screenshotBytes": 140895
+    },
+    {
+      "id": "puma-ifv",
+      "choice": "puma-vjtf",
+      "screenshotBytes": 141584
+    },
+    {
+      "id": "t90m",
+      "choice": "base",
+      "screenshotBytes": 127169
+    },
+    {
+      "id": "t90m",
+      "choice": "t90m-cope-cage",
+      "screenshotBytes": 142353
+    },
+    {
+      "id": "gepard",
+      "choice": "base",
+      "screenshotBytes": 135003
+    },
+    {
+      "id": "gepard",
+      "choice": "gepard-aa",
+      "screenshotBytes": 136214
+    },
+    {
+      "id": "caesar-8x8",
+      "choice": "base",
+      "screenshotBytes": 123544
+    },
+    {
+      "id": "caesar-8x8",
+      "choice": "caesar-anti-drone-cage",
+      "screenshotBytes": 129062
+    },
+    {
+      "id": "m113",
+      "choice": "base",
+      "screenshotBytes": 133972
+    },
+    {
+      "id": "m113",
+      "choice": "m113-ambulance",
+      "screenshotBytes": 127016
+    },
+    {
+      "id": "m113",
+      "choice": "m113-mortar",
+      "screenshotBytes": 135826
+    }
+  ],
+  "mobile": 332,
+  "downloadBytes": 1596080,
+  "errors": [],
+  "pagesCommit": "c8b14163e88195b1d40d9deb02fdb5bb598e99a6",
+  "modelFiles": [
+    {
+      "id": "boxer",
+      "sha256": "0d899b6b14eb8a827dc03ddb0c7681ffb4437a85542e86ae9f8ac5bb966d86be",
+      "bytes": 2207580
+    },
+    {
+      "id": "caesar-8x8",
+      "sha256": "d042297d353574e54e7e7a55a6d0362ca21aad95f574de35b148093824d9dfc4",
+      "bytes": 1343416
+    },
+    {
+      "id": "challenger-3",
+      "sha256": "d791c18da9731aae01e2a28e35569bbe32c834609a37ca90a8d579cdc1220e7a",
+      "bytes": 2217748
+    },
+    {
+      "id": "cv90",
+      "sha256": "c68cf1b4afa66a514f58ea8092f86da4fe4227a6c2a3c0195051e6dbf580f21b",
+      "bytes": 2149468
+    },
+    {
+      "id": "gepard",
+      "sha256": "b4fbba36c79e768b16f27d701ebffbbb9787637c7fd0d514c120b307d3cf0523",
+      "bytes": 1845376
+    },
+    {
+      "id": "leclerc-xlr",
+      "sha256": "1f1ee96ae25e87c9a6cfca07d97fd6af38e5f43c95a37d8f525902fc886c5f28",
+      "bytes": 2170788
+    },
+    {
+      "id": "leopard-2a7",
+      "sha256": "6af2ca3a3de36152e57dc46848e20f22a58ba1a74aebd7dd0732e173b2a6ea4f",
+      "bytes": 2254300
+    },
+    {
+      "id": "m113",
+      "sha256": "3ec966497177c3cdb51e1e83c837cbc199f31659deaa824957a91258a105d135",
+      "bytes": 1478844
+    },
+    {
+      "id": "m1a2-abrams",
+      "sha256": "f22ae286907514c17b0757259c76fbd3b00ad19c52ecb17875ab22a8f00c17bd",
+      "bytes": 2268100
+    },
+    {
+      "id": "m2a2-bradley",
+      "sha256": "92cca3b72af0b3f2e59281829e7ac7f202bc7726c13ab6a5573b7e644f829743",
+      "bytes": 2207628
+    },
+    {
+      "id": "patria-amv",
+      "sha256": "e2ec96cfb3e4a9e4e5bdf9d8b7e5b5c3e7d6fba1b8fea5d91004607788b11bb1",
+      "bytes": 2063284
+    },
+    {
+      "id": "puma-ifv",
+      "sha256": "e800ff2565b0cb2e0421586fadf0d16b5e697b70cd7e6b8b16e6ac109adc399f",
+      "bytes": 1874768
+    },
+    {
+      "id": "stryker",
+      "sha256": "0b6a2dbe63048b8a1b578ce035f471e9c201221bea201a2122e13d575da126ee",
+      "bytes": 2143708
+    },
+    {
+      "id": "t90m",
+      "sha256": "cd2723e276145af3964fbb6ff78a667954e4c63ab96c4793d4fcd6f1cc5e647d",
+      "bytes": 2690472
+    },
+    {
+      "id": "vbci",
+      "sha256": "e9eeee8f73fa39bfd865c8943d8aba247c95ae2dee79cf0244d82063e78a8b1d",
+      "bytes": 1974700
+    }
+  ],
+  "v7SnapshotTree": "43f7538d3e2058af7f5a947acd82d3715b20d5b1"
+}

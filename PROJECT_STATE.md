@@ -689,3 +689,5 @@ Chrome: 신규10~12장 및9장 목록 확인, 번호 입력 이동, 나선 자�
 ## 2026-12-03 장비 검색 V8
 
 V8 공개 준비. Blender 4.5.16 LTS 편집 원본 15개와 차종별 웹용 GLB 15개, 선택 가능한 구성 42개를 생성했다. 진행 상태는 공개 검증 중이다.
+
+2026-12-03 KST · verifying → completed. GitHub Pages c8b1416에서 42/42 구성 렌더, 15/15 공개 GLB 해시, 모바일 회전·확대·부위 선택과 GLB 저장, 모델 요청 실패 시 대체 외형 표시를 검증했다. 기록은 qa/v8-public-verification.json과 qa/v8-public-exteriors.jpg에 있다.
